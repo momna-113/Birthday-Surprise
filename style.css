@@ -1,0 +1,227 @@
+/* --- Global & Base Styles (ENCHANTED LOVE BLOOM) --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #4b0082 0%, #da70d6 30%, #ff00ff 70%, #ff69b4 100%); 
+    background-size: 400% 400%;
+    animation: dreamscapeShift 25s ease infinite alternate;
+    min-height: 100vh;
+    margin: 0;
+    padding-bottom: 50px;
+    color: #fff;
+    
+    /* CRITICAL FIX: Allows vertical scrolling */
+    overflow: hidden; 
+    overflow-y: auto !important; 
+    
+    position: relative;
+}
+
+/* --- KEYFRAMES --- */
+@keyframes dreamscapeShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+@keyframes animateBubbles { 0% { transform: translateY(0) scale(1); opacity: 0; } 50% { opacity: 0.5; } 100% { transform: translateY(-1000px) scale(0); opacity: 0; } }
+@keyframes breathingShadow {
+    from { box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5), 0 0 10px #8a2be2; } 
+    to { box-shadow: 0 15px 50px rgba(0, 0, 0, 0.7), 0 0 30px #ff00ff; } 
+}
+@keyframes starlightTrail {
+    0% { text-shadow: 0 0 5px #fff, 0 0 10px #8a2be2; }
+    50% { text-shadow: 0 0 15px #fff, 0 0 25px #ff69b4; } 
+    100% { text-shadow: 0 0 5px #fff, 0 0 10px #8a2be2; }
+}
+@keyframes glowHeartbeat {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px #ff00ff); }
+    15% { transform: scale(1.15); filter: drop-shadow(0 0 30px #da70d6) drop-shadow(0 0 60px #ff00ff); }
+    30% { transform: scale(1); filter: drop-shadow(0 0 10px #ff00ff); }
+}
+@keyframes textPulse {
+    from { text-shadow: 0 0 5px #da70d6; } 
+    to { text-shadow: 0 0 15px #ff00ff, 0 0 20px #ff00ff; } 
+}
+@keyframes verticalBob { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+@keyframes heartFall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+}
+@keyframes fadeInScale {
+    0% { opacity: 0; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1); }
+}
+@keyframes confettiFall {
+    0% { transform: translateY(-100vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* --- Confetti (General Style - applies to all .confetti or .confetti-celebration) --- */
+.confetti, .confetti-celebration {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #ff00ff; /* Pink */
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100; /* Ensure it's on top */
+}
+
+/* Specific Confetti colors and shapes */
+.confetti:nth-child(even), .confetti-celebration:nth-child(even) {
+    background-color: #da70d6; /* Orchid */
+    border-radius: 0; /* Square */
+}
+.confetti:nth-child(3n), .confetti-celebration:nth-child(3n) {
+    background-color: #ff69b4; /* Hot pink */
+    transform: rotate(45deg); /* Diamond */
+}
+
+/* Confetti positioning (randomized) */
+.confetti:nth-child(1), .confetti-celebration:nth-child(1) { left: 10%; }
+.confetti.delay-1, .confetti-celebration.delay-1 { left: 20%; animation-delay: 0.5s; }
+.confetti.delay-2, .confetti-celebration.delay-2 { left: 30%; animation-delay: 1s; }
+.confetti.delay-3, .confetti-celebration.delay-3 { left: 40%; animation-delay: 1.5s; }
+.confetti.delay-4, .confetti-celebration.delay-4 { left: 50%; animation-delay: 2s; }
+.confetti.delay-5, .confetti-celebration.delay-5 { left: 60%; animation-delay: 2.5s; }
+.confetti.delay-6, .confetti-celebration.delay-6 { left: 70%; animation-delay: 3s; }
+.confetti:nth-child(8), .confetti-celebration:nth-child(8) { left: 80%; animation-delay: 0.3s; }
+.confetti:nth-child(9), .confetti-celebration:nth-child(9) { left: 90%; animation-delay: 0.8s; }
+.confetti:nth-child(10), .confetti-celebration:nth-child(10) { left: 5%; animation-delay: 1.2s; }
+
+
+/* Hide main confetti and show only celebration confetti on card 2 */
+.confetti { display: none; }
+.celebration-card .confetti-celebration { 
+    display: block; 
+    animation: confettiFall 5s linear infinite; 
+}
+
+
+/* --- Card Layout & Transitions (Stacking fix) --- */
+.card {
+    position: absolute; top: 0; left: 0; width: 100%; min-height: 100vh; 
+    display: none; 
+    justify-content: center; align-items: center; padding: 20px; box-sizing: border-box;
+    background: rgba(255, 255, 255, 0.05); opacity: 0; transition: opacity 0.8s ease-in-out; z-index: 10;
+}
+.card.active { display: flex; opacity: 1; }
+.card-content {
+    background-color: rgba(255, 255, 255, 0.98); padding: 40px; border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5); max-width: 90%; transform: scale(0.8);
+    animation: breathingShadow 4s ease-in-out infinite alternate; color: #333;
+    border: 3px solid #da70d6; z-index: 20;
+}
+.card.active .card-content { transform: scale(1); }
+
+/* --- Card 1 (Intro) Heart --- */
+.heart-container { width: 250px; height: 250px; z-index: 25; }
+.heart-pulse { font-size: 15em; animation: glowHeartbeat 1.5s ease-in-out infinite; }
+
+/* --- Falling Hearts Container (Active throughout) --- */
+.falling-hearts-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; overflow: hidden; z-index: 5;
+}
+.falling-heart {
+    position: absolute; top: -10vh; font-size: 2em; opacity: 0;
+    animation: heartFall 15s linear infinite;
+    animation-delay: var(--d); 
+}
+.falling-heart:nth-child(1) { left: 10%; animation-duration: 15s; }
+.falling-heart:nth-child(2) { left: 20%; animation-duration: 12s; }
+.falling-heart:nth-child(3) { left: 55%; animation-duration: 18s; }
+.falling-heart:nth-child(4) { left: 80%; animation-duration: 10s; }
+.falling-heart:nth-child(5) { left: 40%; animation-duration: 14s; }
+
+
+/* --- Card 2: CELEBRATION SCREEN STYLES --- */
+.celebration-card .card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 40px;
+}
+.birthday-zone {
+    margin-bottom: 30px;
+}
+/* Reverted cake emoji size to 3em */
+.cake-emoji {
+    font-size: 3em; 
+    display: block;
+    animation: verticalBob 2s ease-in-out infinite alternate;
+}
+.celebration-caption {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: #ff00ff;
+    margin-top: 10px;
+    /* Combined animations: pulse colors and scale in */
+    animation: textPulse 3s ease-in-out infinite alternate, fadeInScale 1s ease-out forwards; 
+}
+.celebration-caption.hidden {
+    opacity: 0; 
+}
+
+
+/* --- Card 3: Poem Reveal Styling --- */
+.poem-wrapper {
+    display: flex; flex-direction: column; align-items: center; min-height: 250px;
+}
+.reveal-poem-btn {
+    margin: 15px 0 20px 0; padding: 10px 20px;
+}
+.poem-content.hidden {
+    display: none; 
+}
+.reveal-prompt {
+    font-size: 1.1em; font-style: italic; color: #8a2be2;
+}
+
+/* --- Card 4: Counter Styling --- */
+.counter-section {
+    padding: 20px; border-bottom: 2px solid #da70d6; margin-bottom: 20px; color: #333; 
+}
+.counter-text {
+    z-index: 30; font-size: 2.5em; font-weight: bold; color: #ff00ff;
+    text-shadow: 0 0 5px rgba(255, 0, 255, 0.5); 
+    animation: textPulse 3s ease-in-out infinite alternate;
+}
+.promise-message { border-left: 5px solid #da70d6; padding-left: 15px; color: #333; }
+.promise-fade { color: #8a2be2; animation: textPulse 3s ease-in-out infinite alternate; }
+
+
+/* --- Card 5: Photo Grid Layout --- */
+.gallery-card { max-width: 1400px; }
+.photo-grid {
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px; margin: 20px auto;
+}
+.photo-card {
+    background-color: white; padding: 10px; border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); max-width: 100%;
+    animation: photoWave 5s ease-in-out infinite alternate; 
+    border: 2px solid #ff69b4; 
+}
+.photo-card img {
+    max-width: 100%; height: auto; display: block; border-radius: 5px;
+}
+@keyframes photoWave { from { transform: rotate(1deg) scale(1); } to { transform: rotate(-1deg) scale(1.02); } }
+
+/* --- Card 6 & 7: Video Player Styling --- */
+.custom-video-player {
+    max-width: 100%; max-height: 400px; border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); transition: transform 0.3s ease-in-out;
+    animation: pulseBorder 3s infinite alternate;
+}
+@keyframes pulseBorder {
+    from { border: 3px solid rgba(255, 0, 255, 0.7); }
+    to { border: 3px solid rgba(138, 43, 226, 0.9); }
+}
+
+/* --- General Styles --- */
+.next-card-btn { background-color: #8a2be2; color: white; }
+.next-card-btn:hover { background-color: #4b0082; transform: translateY(-2px); }
